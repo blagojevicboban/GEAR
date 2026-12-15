@@ -46,6 +46,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+// Two proxy hops (Cloudflare -> Apache -> node): Apache appends the Cloudflare IP to
+// X-Forwarded-For and node sees Apache on 127.0.0.1, so trusting 2 hops makes req.ip the real
+// client and rate limiters stop sharing one bucket.
+app.set('trust proxy', 2);
 const httpServer = createServer(app);
 
 // CORS Config

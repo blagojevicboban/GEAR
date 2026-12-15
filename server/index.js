@@ -236,7 +236,7 @@ runMigrations().then(() => {
                 res.sendFile(path.join(__dirname, '../dist/index.html'));
             });
 
-            httpServer.listen(PORT, '0.0.0.0', () => {
+            httpServer.listen(PORT, process.env.HOST || '0.0.0.0', () => {
                 console.log(`Server running on port ${PORT}`);
             });
         })

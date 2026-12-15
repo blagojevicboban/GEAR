@@ -99,6 +99,6 @@ function triggerDeploy(res) {
     });
 }
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.WEBHOOK_HOST || '0.0.0.0', () => {
     console.log(`Webhook listener running on port ${PORT}`);
 });

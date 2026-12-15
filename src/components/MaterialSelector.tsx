@@ -254,7 +254,9 @@ const MaterialSelector: React.FC = () => {
                         <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-500/50 rounded-2xl p-6 animate-in fade-in zoom-in duration-300">
                             <div className="flex items-center gap-3 text-green-600 dark:text-green-400 font-bold mb-4">
                                 <ShieldCheck className="w-6 h-6" />
-                                <span className="text-lg">{t('evidence.title')} Generated</span>
+                                <span className="text-lg">
+                                    {t('evidence.title')} Generated
+                                </span>
                             </div>
                             <div className="text-xs text-green-700 dark:text-green-300 font-mono break-all bg-white dark:bg-black/30 p-3 rounded-xl mb-3 border border-green-100 dark:border-green-900/50 shadow-sm">
                                 SESSION: {receipt.sessionId}

@@ -502,7 +502,9 @@ const UserManagement: React.FC<UserManagementProps> = ({
                                             <p className="text-xs text-slate-500 uppercase font-bold mb-1">
                                                 {t('profile.modal.email')}
                                             </p>
-                                            <p className="text-slate-900 dark:text-slate-300">{viewingUser.email}</p>
+                                            <p className="text-slate-900 dark:text-slate-300">
+                                                {viewingUser.email}
+                                            </p>
                                         </div>
                                         <div className="bg-slate-100 dark:bg-slate-800/50 p-3 rounded-lg">
                                             <p className="text-xs text-slate-500 uppercase font-bold mb-1">

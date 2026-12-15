@@ -184,10 +184,16 @@ const PropRow: React.FC<{
     unit?: string;
 }> = ({ label, value, unit }) => (
     <div className="flex justify-between items-center py-2.5 border-b border-slate-100 dark:border-slate-800/50 last:border-0 transition-colors">
-        <span className="text-slate-500 dark:text-slate-400 text-xs font-medium">{label}</span>
+        <span className="text-slate-500 dark:text-slate-400 text-xs font-medium">
+            {label}
+        </span>
         <span className="text-slate-900 dark:text-white text-xs font-bold">
             {value}
-            {unit && <span className="text-slate-400 dark:text-slate-500 ml-1 font-normal">{unit}</span>}
+            {unit && (
+                <span className="text-slate-400 dark:text-slate-500 ml-1 font-normal">
+                    {unit}
+                </span>
+            )}
         </span>
     </div>
 );
@@ -669,7 +675,8 @@ const CrystalViewer3D: React.FC<CrystalViewer3DProps> = ({
         window.addEventListener('gear-reset-view', handleResetView);
 
         return () => {
-            if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+            if (animFrameRef.current)
+                cancelAnimationFrame(animFrameRef.current);
             if (renderer.setAnimationLoop) renderer.setAnimationLoop(null);
 
             window.removeEventListener('resize', onResize);
@@ -684,7 +691,7 @@ const CrystalViewer3D: React.FC<CrystalViewer3DProps> = ({
                 document.body.removeChild(arButton);
             if (container.contains(renderer.domElement))
                 container.removeChild(renderer.domElement);
-            
+
             if (onXRSessionEnd)
                 renderer.xr.removeEventListener('sessionend', onXRSessionEnd);
 

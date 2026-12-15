@@ -689,12 +689,18 @@ const PDBViewer: React.FC<PDBViewerProps> = ({
 
         return () => {
             if (renderer.setAnimationLoop) renderer.setAnimationLoop(null);
-            
+
             window.removeEventListener('gear-reset-view', handleResetView);
-            window.removeEventListener('gear-remote-update', handleRemoteUpdate);
-            window.removeEventListener('gear-voice-command', handleVoiceCommand);
+            window.removeEventListener(
+                'gear-remote-update',
+                handleRemoteUpdate
+            );
+            window.removeEventListener(
+                'gear-voice-command',
+                handleVoiceCommand
+            );
             window.removeEventListener('resize', onWindowResize);
-            
+
             if (container.contains(renderer.domElement))
                 container.removeChild(renderer.domElement);
             if (container.contains(labelRenderer.domElement))

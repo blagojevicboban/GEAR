@@ -98,7 +98,8 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({
                                     : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
                             }`}
                         >
-                            {t('admin.settings.tabs.translations') || 'Translations'}
+                            {t('admin.settings.tabs.translations') ||
+                                'Translations'}
                         </button>
                     </div>
                 </div>
@@ -238,7 +239,9 @@ const SystemConfig: React.FC<{ currentUser: User }> = ({ currentUser }) => {
 
     if (loading)
         return (
-            <div className="text-slate-500 dark:text-slate-400">{t('admin.config.loading')}</div>
+            <div className="text-slate-500 dark:text-slate-400">
+                {t('admin.config.loading')}
+            </div>
         );
 
     const renderOverlay = () => {
@@ -451,12 +454,12 @@ const SystemConfig: React.FC<{ currentUser: User }> = ({ currentUser }) => {
                             </div>
                         </div>
 
-                                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        {t('admin.config.ai_tweaks.desc')}
-                                    </p>
-                                </div>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                            {t('admin.config.ai_tweaks.desc')}
+                        </p>
+                    </div>
 
-                                <div>
+                    <div>
                         <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
                             Google Gemini API Key
                         </label>
@@ -1012,7 +1015,9 @@ const SectorManager: React.FC<{ currentUser: User }> = ({ currentUser }) => {
 
     if (loading)
         return (
-            <div className="text-slate-500 dark:text-slate-400">{t('admin.sectors.loading')}</div>
+            <div className="text-slate-500 dark:text-slate-400">
+                {t('admin.sectors.loading')}
+            </div>
         );
 
     return (
@@ -1020,7 +1025,9 @@ const SectorManager: React.FC<{ currentUser: User }> = ({ currentUser }) => {
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                 {t('admin.sectors.title')}
             </h2>
-            <p className="text-slate-500 dark:text-slate-400 mb-6">{t('admin.sectors.desc')}</p>
+            <p className="text-slate-500 dark:text-slate-400 mb-6">
+                {t('admin.sectors.desc')}
+            </p>
 
             <div className="flex gap-4 mb-6">
                 <input
@@ -1180,7 +1187,9 @@ const SystemLogs: React.FC<{ currentUser: User }> = ({ currentUser }) => {
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">
                         {t('admin.logs.title')}
                     </h2>
-                    <p className="text-slate-500 dark:text-slate-400">{t('admin.logs.desc')}</p>
+                    <p className="text-slate-500 dark:text-slate-400">
+                        {t('admin.logs.desc')}
+                    </p>
                 </div>
                 <button
                     onClick={fetchLogs}
@@ -1324,8 +1333,9 @@ const ALL_LANGUAGES = [
     { code: 'zu', name: 'Zulu' },
 ];
 
-
-const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) => {
+const TranslationManager: React.FC<{ currentUser: User }> = ({
+    currentUser,
+}) => {
     const { t } = useTranslation();
     const [languages, setLanguages] = useState<string[]>([]);
     const [selectedLang, setSelectedLang] = useState('en');
@@ -1338,7 +1348,7 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
 
     // Deep flatten helper
     const flatten = (obj: any, prefix = '') => {
-        let result: any = {};
+        const result: any = {};
         for (const key in obj) {
             const fullKey = prefix ? `${prefix}.${key}` : key;
             if (typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
@@ -1373,8 +1383,12 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
         const init = async () => {
             try {
                 const [langsRes, enRes] = await Promise.all([
-                    fetch('/api/admin/languages', { headers: { 'X-User-Name': currentUser.username } }),
-                    fetch('/api/admin/translations/en', { headers: { 'X-User-Name': currentUser.username } })
+                    fetch('/api/admin/languages', {
+                        headers: { 'X-User-Name': currentUser.username },
+                    }),
+                    fetch('/api/admin/translations/en', {
+                        headers: { 'X-User-Name': currentUser.username },
+                    }),
                 ]);
                 const languages = await langsRes.json();
                 const enData = await enRes.json();
@@ -1391,9 +1405,12 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
         const loadTarget = async () => {
             setLoading(true);
             try {
-                const res = await fetch(`/api/admin/translations/${selectedLang}`, {
-                    headers: { 'X-User-Name': currentUser.username }
-                });
+                const res = await fetch(
+                    `/api/admin/translations/${selectedLang}`,
+                    {
+                        headers: { 'X-User-Name': currentUser.username },
+                    }
+                );
                 const data = await res.json();
                 const flatTarget = flatten(data);
                 setModifiedStrings(flatTarget);
@@ -1414,9 +1431,9 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-User-Name': currentUser.username
+                    'X-User-Name': currentUser.username,
                 },
-                body: JSON.stringify(nested)
+                body: JSON.stringify(nested),
             });
             if (res.ok) {
                 alert('Translations saved successfully!');
@@ -1436,9 +1453,9 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-User-Name': currentUser.username
+                    'X-User-Name': currentUser.username,
                 },
-                body: JSON.stringify({ lang: code.toLowerCase() })
+                body: JSON.stringify({ lang: code.toLowerCase() }),
             });
             const data = await res.json();
             if (res.ok) {
@@ -1454,12 +1471,19 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
         }
     };
 
-    const uninstalledLanguages = ALL_LANGUAGES.filter(l => !languages.includes(l.code));
+    const uninstalledLanguages = ALL_LANGUAGES.filter(
+        (l) => !languages.includes(l.code)
+    );
 
-    const keys = Object.keys(enRef).filter(k => 
-        k.toLowerCase().includes(searchQuery.toLowerCase()) || 
-        String(enRef[k]).toLowerCase().includes(searchQuery.toLowerCase()) ||
-        String(modifiedStrings[k] || '').toLowerCase().includes(searchQuery.toLowerCase())
+    const keys = Object.keys(enRef).filter(
+        (k) =>
+            k.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            String(enRef[k])
+                .toLowerCase()
+                .includes(searchQuery.toLowerCase()) ||
+            String(modifiedStrings[k] || '')
+                .toLowerCase()
+                .includes(searchQuery.toLowerCase())
     );
 
     return (
@@ -1470,7 +1494,8 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                         Translation Management
                     </h2>
                     <p className="text-slate-500 dark:text-slate-400 text-sm">
-                        Edit strings for all supported languages. English is the reference.
+                        Edit strings for all supported languages. English is the
+                        reference.
                     </p>
                 </div>
                 <div className="flex gap-4 w-full md:w-auto">
@@ -1479,13 +1504,18 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                             <select
                                 className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500"
                                 onChange={(e) => {
-                                    if (e.target.value) handleAddLanguage(e.target.value);
+                                    if (e.target.value)
+                                        handleAddLanguage(e.target.value);
                                 }}
                                 defaultValue=""
                             >
-                                <option value="" disabled>Choose language...</option>
-                                {uninstalledLanguages.map(l => (
-                                    <option key={l.code} value={l.code}>{l.name} ({l.code})</option>
+                                <option value="" disabled>
+                                    Choose language...
+                                </option>
+                                {uninstalledLanguages.map((l) => (
+                                    <option key={l.code} value={l.code}>
+                                        {l.name} ({l.code})
+                                    </option>
                                 ))}
                             </select>
                             <button
@@ -1501,8 +1531,18 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                             className="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl text-slate-600 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-sm font-medium"
                             title="Add New Language"
                         >
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            <svg
+                                className="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                                />
                             </svg>
                             Add
                         </button>
@@ -1512,8 +1552,10 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                         value={selectedLang}
                         onChange={(e) => setSelectedLang(e.target.value)}
                     >
-                        {languages.map(lang => (
-                            <option key={lang} value={lang}>{lang.toUpperCase()}</option>
+                        {languages.map((lang) => (
+                            <option key={lang} value={lang}>
+                                {lang.toUpperCase()}
+                            </option>
                         ))}
                     </select>
                     <button
@@ -1535,18 +1577,33 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
-                    <svg className="w-5 h-5 absolute left-4 top-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    <svg
+                        className="w-5 h-5 absolute left-4 top-3.5 text-slate-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                        />
                     </svg>
                 </div>
             </div>
 
             {loading ? (
-                <div className="py-20 text-center text-slate-500">{t('common.loading')}</div>
+                <div className="py-20 text-center text-slate-500">
+                    {t('common.loading')}
+                </div>
             ) : (
                 <div className="space-y-4 max-h-[1000px] overflow-auto pr-2">
-                    {keys.map(key => (
-                        <div key={key} className="bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 rounded-2xl p-6 transition-all hover:border-slate-300 dark:hover:border-slate-700">
+                    {keys.map((key) => (
+                        <div
+                            key={key}
+                            className="bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 rounded-2xl p-6 transition-all hover:border-slate-300 dark:hover:border-slate-700"
+                        >
                             <div className="flex justify-between items-center mb-3">
                                 <span className="text-[10px] font-mono font-bold text-indigo-500 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-1 rounded uppercase tracking-wider">
                                     {key}
@@ -1554,25 +1611,36 @@ const TranslationManager: React.FC<{ currentUser: User }> = ({ currentUser }) =>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">English (Reference)</label>
+                                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                                        English (Reference)
+                                    </label>
                                     <div className="text-sm text-slate-600 dark:text-slate-300 italic">
                                         {enRef[key]}
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">{selectedLang.toUpperCase()} Translation</label>
+                                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                                        {selectedLang.toUpperCase()} Translation
+                                    </label>
                                     <textarea
                                         className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none resize-none"
                                         rows={2}
                                         value={modifiedStrings[key] || ''}
-                                        onChange={(e) => setModifiedStrings({...modifiedStrings, [key]: e.target.value})}
+                                        onChange={(e) =>
+                                            setModifiedStrings({
+                                                ...modifiedStrings,
+                                                [key]: e.target.value,
+                                            })
+                                        }
                                     />
                                 </div>
                             </div>
                         </div>
                     ))}
                     {keys.length === 0 && (
-                        <div className="py-20 text-center text-slate-500">No strings found matching your search.</div>
+                        <div className="py-20 text-center text-slate-500">
+                            No strings found matching your search.
+                        </div>
                     )}
                 </div>
             )}

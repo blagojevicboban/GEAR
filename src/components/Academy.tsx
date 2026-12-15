@@ -302,7 +302,9 @@ const Academy: React.FC<AcademyProps> = ({ currentUser }) => {
                     <h3 className="text-3xl font-bold mb-3 text-white">
                         {t('academy.get_certified')}
                     </h3>
-                    <p className="text-indigo-100/70 max-w-lg">{t('academy.cert_desc')}</p>
+                    <p className="text-indigo-100/70 max-w-lg">
+                        {t('academy.cert_desc')}
+                    </p>
                 </div>
                 <button className="relative z-10 px-8 py-4 bg-white text-indigo-900 font-bold rounded-2xl hover:bg-indigo-50 transition-all shadow-xl hover:scale-105 active:scale-95 whitespace-nowrap">
                     {t('academy.check_progress')}

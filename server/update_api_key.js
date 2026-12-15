@@ -3,7 +3,9 @@ import pool from './db.js';
 async function updateApiKey() {
     const API_KEY = process.env.MATERIALS_PROJECT_API_KEY;
     if (!API_KEY) {
-        console.error('Set MATERIALS_PROJECT_API_KEY in the environment first.');
+        console.error(
+            'Set MATERIALS_PROJECT_API_KEY in the environment first.'
+        );
         process.exit(1);
     }
 

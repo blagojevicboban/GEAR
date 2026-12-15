@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef } from 'react';
 import { VETModel } from '../types';
 import { fixAssetUrl } from '../utils/urlUtils';
 
-
 interface HeatmapViewerProps {
     model: VETModel;
 }
@@ -56,11 +55,17 @@ const HeatmapViewer: React.FC<HeatmapViewerProps> = ({ model }) => {
 
             geometry.setAttribute(
                 'position',
-                new (window as any).AFRAME.THREE.Float32BufferAttribute(positions, 3)
+                new (window as any).AFRAME.THREE.Float32BufferAttribute(
+                    positions,
+                    3
+                )
             );
             geometry.setAttribute(
                 'color',
-                new (window as any).AFRAME.THREE.Float32BufferAttribute(colors, 3)
+                new (window as any).AFRAME.THREE.Float32BufferAttribute(
+                    colors,
+                    3
+                )
             );
 
             material = new (window as any).AFRAME.THREE.PointsMaterial({
@@ -82,9 +87,7 @@ const HeatmapViewer: React.FC<HeatmapViewerProps> = ({ model }) => {
             // But we need to wait for the model entity?
             // Actually, we can just append this as a child of the interactable-model entity.
 
-            modelEntity = document.getElementById(
-                'heatmap-model-root'
-            ) as any;
+            modelEntity = document.getElementById('heatmap-model-root') as any;
             if (modelEntity && modelEntity.object3D) {
                 modelEntity.object3D.add(wrapper);
             }
@@ -114,7 +117,10 @@ const HeatmapViewer: React.FC<HeatmapViewerProps> = ({ model }) => {
             <a-scene embedded renderer="antialias: true; alpha: true">
                 <a-sky color="#0f172a"></a-sky>
                 <a-entity light="type: ambient; intensity: 0.7;"></a-entity>
-                <a-entity light="type: directional; intensity: 0.8" position="2 4 3"></a-entity>
+                <a-entity
+                    light="type: directional; intensity: 0.8"
+                    position="2 4 3"
+                ></a-entity>
 
                 <a-camera
                     position="0 0 3"

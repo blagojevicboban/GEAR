@@ -85,9 +85,9 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 this._lastY = 0;
 
                 // Spherical coords for orbit (in radians)
-                this._theta = 0;   // Facing along -Z
+                this._theta = 0; // Facing along -Z
                 this._phi = Math.PI / 2; // Horizontal (eye level)
-                this._radius = 0;   // set on first update from entity position
+                this._radius = 0; // set on first update from entity position
                 this._radiusTarget = 0;
 
                 // Pan offset
@@ -116,9 +116,15 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 el.addEventListener('mouseup', this._onMouseUp);
                 el.addEventListener('mouseleave', this._onMouseUp);
                 el.addEventListener('contextmenu', this._onCtxMenu);
-                el.addEventListener('wheel', this._onWheel, { passive: true } as any);
-                el.addEventListener('touchstart', this._onTouchStart, { passive: true } as any);
-                el.addEventListener('touchmove', this._onTouchMove, { passive: false } as any);
+                el.addEventListener('wheel', this._onWheel, {
+                    passive: true,
+                } as any);
+                el.addEventListener('touchstart', this._onTouchStart, {
+                    passive: true,
+                } as any);
+                el.addEventListener('touchmove', this._onTouchMove, {
+                    passive: false,
+                } as any);
                 el.addEventListener('touchend', this._onTouchEnd);
             },
 
@@ -139,9 +145,11 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
             applyState: function () {
                 if (!isNaN(this.data.initialTheta)) {
                     this._theta = this.data.initialTheta;
-                    if (!isNaN(this.data.initialPhi)) this._phi = this.data.initialPhi;
+                    if (!isNaN(this.data.initialPhi))
+                        this._phi = this.data.initialPhi;
                     if (!isNaN(this.data.initialRadius))
-                        this._radius = this._radiusTarget = this.data.initialRadius;
+                        this._radius = this._radiusTarget =
+                            this.data.initialRadius;
                     this._panX = this._panXTarget = this.data.initialPanX || 0;
                     this._panY = this._panYTarget = this.data.initialPanY || 0;
                     return;
@@ -155,7 +163,9 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 this._theta = Math.atan2(dx, dz);
                 this._phi =
                     this._radius > 0
-                        ? Math.acos(Math.max(-1, Math.min(1, relY / this._radius)))
+                        ? Math.acos(
+                              Math.max(-1, Math.min(1, relY / this._radius))
+                          )
                         : Math.PI / 2;
             },
 
@@ -164,7 +174,11 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 if ((this.el.sceneEl as any).is('vr-mode')) return;
                 if (e.button === 0 && !e.shiftKey) {
                     this._rotating = true;
-                } else if (e.button === 2 || (e.button === 0 && e.shiftKey) || e.button === 1) {
+                } else if (
+                    e.button === 2 ||
+                    (e.button === 0 && e.shiftKey) ||
+                    e.button === 1
+                ) {
                     this._panning = true;
                 }
                 this._lastX = e.clientX;
@@ -181,9 +195,13 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 if (this._rotating) {
                     this._theta -= dx * this.data.rotateSpeed * 0.01;
                     // clamp phi so model doesn't flip over the poles
-                    this._phi = Math.max(0.05, Math.min(Math.PI - 0.05,
-                        this._phi + dy * this.data.rotateSpeed * 0.01
-                    ));
+                    this._phi = Math.max(
+                        0.05,
+                        Math.min(
+                            Math.PI - 0.05,
+                            this._phi + dy * this.data.rotateSpeed * 0.01
+                        )
+                    );
                 } else if (this._panning) {
                     this._panXTarget -= dx * this.data.panSpeed * this._radius;
                     this._panYTarget += dy * this.data.panSpeed * this._radius;
@@ -200,7 +218,8 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 const delta = e.deltaY > 0 ? 1 : -1;
                 this._radiusTarget = Math.max(
                     this.data.minDistance,
-                    Math.min(this.data.maxDistance,
+                    Math.min(
+                        this.data.maxDistance,
                         this._radiusTarget * (1 + delta * this.data.zoomSpeed)
                     )
                 );
@@ -209,7 +228,10 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
             // ---- Touch handlers ----
             _onTouchStart: function (e: any) {
                 for (const t of e.changedTouches) {
-                    this._touches[t.identifier] = { x: t.clientX, y: t.clientY };
+                    this._touches[t.identifier] = {
+                        x: t.clientX,
+                        y: t.clientY,
+                    };
                 }
                 this._prevPinchDist = null;
             },
@@ -220,7 +242,10 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 // Update stored positions
                 for (const t of e.changedTouches) {
                     if (this._touches[t.identifier]) {
-                        this._touches[t.identifier] = { x: t.clientX, y: t.clientY };
+                        this._touches[t.identifier] = {
+                            x: t.clientX,
+                            y: t.clientY,
+                        };
                     }
                 }
 
@@ -234,21 +259,29 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                         const dx = t.clientX - stored.x;
                         const dy = t.clientY - stored.y;
                         this._theta -= dx * this.data.rotateSpeed * 0.012;
-                        this._phi = Math.max(0.05, Math.min(Math.PI - 0.05,
-                            this._phi + dy * this.data.rotateSpeed * 0.012
-                        ));
+                        this._phi = Math.max(
+                            0.05,
+                            Math.min(
+                                Math.PI - 0.05,
+                                this._phi + dy * this.data.rotateSpeed * 0.012
+                            )
+                        );
                     }
                 } else if (activeTouches.length === 2) {
                     const t0 = activeTouches[0];
                     const t1 = activeTouches[1];
 
                     // Pinch → Zoom
-                    const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+                    const dist = Math.hypot(
+                        t0.clientX - t1.clientX,
+                        t0.clientY - t1.clientY
+                    );
                     if (this._prevPinchDist !== null) {
                         const pinchDelta = this._prevPinchDist - dist;
                         this._radiusTarget = Math.max(
                             this.data.minDistance,
-                            Math.min(this.data.maxDistance,
+                            Math.min(
+                                this.data.maxDistance,
                                 this._radiusTarget * (1 + pinchDelta * 0.005)
                             )
                         );
@@ -263,14 +296,23 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                     if (s0 && s1) {
                         const prevMidX = (s0.x + s1.x) / 2;
                         const prevMidY = (s0.y + s1.y) / 2;
-                        this._panXTarget -= (midX - prevMidX) * this.data.panSpeed * this._radius;
-                        this._panYTarget += (midY - prevMidY) * this.data.panSpeed * this._radius;
+                        this._panXTarget -=
+                            (midX - prevMidX) *
+                            this.data.panSpeed *
+                            this._radius;
+                        this._panYTarget +=
+                            (midY - prevMidY) *
+                            this.data.panSpeed *
+                            this._radius;
                     }
                 }
 
                 // Update stored positions after delta calculation
                 for (const t of activeTouches) {
-                    this._touches[t.identifier] = { x: t.clientX, y: t.clientY };
+                    this._touches[t.identifier] = {
+                        x: t.clientX,
+                        y: t.clientY,
+                    };
                 }
             },
 
@@ -296,14 +338,18 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 const THREE = (window as any).AFRAME.THREE;
                 const sinPhi = Math.sin(this._phi);
                 const pos = {
-                    x: this._radius * sinPhi * Math.sin(this._theta) + this._panX,
+                    x:
+                        this._radius * sinPhi * Math.sin(this._theta) +
+                        this._panX,
                     y: this._radius * Math.cos(this._phi) + this._panY,
-                    z: this._radius * sinPhi * Math.cos(this._theta)
+                    z: this._radius * sinPhi * Math.cos(this._theta),
                 };
                 this.el.setAttribute('position', pos);
-                
+
                 // Point at current pan target (at Y=0 by default)
-                this.el.object3D.lookAt(new THREE.Vector3(this._panX, this._panY, 0));
+                this.el.object3D.lookAt(
+                    new THREE.Vector3(this._panX, this._panY, 0)
+                );
                 // Flip 180 degrees because cameras look down local -Z
                 this.el.object3D.rotateY(Math.PI);
             },
@@ -340,7 +386,10 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 });
                 // Fallback polling
                 this._poll = setInterval(() => {
-                    if (this.el.getObject3D('mesh') || this.el.getObject3D('model')) {
+                    if (
+                        this.el.getObject3D('mesh') ||
+                        this.el.getObject3D('model')
+                    ) {
                         this._fit();
                         clearInterval(this._poll);
                     }
@@ -349,15 +398,22 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
 
             _fit: function () {
                 const THREE = (window as any).AFRAME.THREE;
-                const obj = (this.el.components['gltf-model'] && (this.el.components['gltf-model'] as any).model) ||
-                    this.el.getObject3D('mesh') || this.el.getObject3D('model');
+                const obj =
+                    (this.el.components['gltf-model'] &&
+                        (this.el.components['gltf-model'] as any).model) ||
+                    this.el.getObject3D('mesh') ||
+                    this.el.getObject3D('model');
 
                 if (!obj) {
                     console.warn('[model-fitter] No object3D found to fit.');
                     return;
                 }
 
-                console.log('[model-fitter] Fitting object:', obj.name || 'unnamed', { type: obj.type });
+                console.log(
+                    '[model-fitter] Fitting object:',
+                    obj.name || 'unnamed',
+                    { type: obj.type }
+                );
 
                 // Reset position and parent scale for accurate measurement
                 obj.position.set(0, 0, 0);
@@ -369,10 +425,17 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 box.getSize(size);
                 const maxDim = Math.max(size.x, size.y, size.z);
 
-                console.log('[model-fitter] Model dimensions:', { x: size.x, y: size.y, z: size.z, maxDim });
+                console.log('[model-fitter] Model dimensions:', {
+                    x: size.x,
+                    y: size.y,
+                    z: size.z,
+                    maxDim,
+                });
 
                 if (maxDim <= 0 || isNaN(maxDim)) {
-                    console.warn('[model-fitter] Invalid dimensions, skipping fit.');
+                    console.warn(
+                        '[model-fitter] Invalid dimensions, skipping fit.'
+                    );
                     return;
                 }
 
@@ -384,7 +447,11 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 box.getCenter(center);
 
                 // Apply new fit scale
-                this.el.setAttribute('scale', { x: targetScale, y: targetScale, z: targetScale });
+                this.el.setAttribute('scale', {
+                    x: targetScale,
+                    y: targetScale,
+                    z: targetScale,
+                });
 
                 // Centering X/Z, Aligning Bottom Y to 0 (the purple circle level)
                 const localBottom = this.el.object3D.worldToLocal(
@@ -400,14 +467,14 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                 });
 
                 // Compute Fit Distance like glTF-Sample-Viewer
-                // S = Visual size (targetSize), 
+                // S = Visual size (targetSize),
                 // D = Distance
                 // S = 2 * D * tan(FOV/2)  => D = S / (2 * tan(FOV/2))
                 // For model to occupy HALF the vertical screen, S_visual = 2 * targetSize
                 const fov = 80;
                 const fovInRad = fov * (Math.PI / 180);
                 const fitDistance = targetSize / (2 * Math.tan(fovInRad / 2));
-                
+
                 // Set camera distance with padding (1.5x fitDistance for a nice fill)
                 const rig = this.el.sceneEl.querySelector('#rig');
                 if (rig && (rig as any).components['orbit-controls']) {
@@ -458,7 +525,7 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
                     (mesh as any).geometry.dispose();
                     (mesh as any).material.dispose();
                 }
-            }
+            },
         });
     }
 
@@ -536,11 +603,12 @@ if (typeof window !== 'undefined' && (window as any).AFRAME) {
             schema: { enabled: { default: false }, speed: { default: 20 } },
             tick: function (_t: any, dt: number) {
                 if (!this.data.enabled) return;
-                
+
                 // If the entity has orbit-controls, update its theta instead of direct rotation
                 const oc = this.el.components['orbit-controls'] as any;
                 if (oc) {
-                    oc._theta += (dt / 1000) * (this.data.speed * (Math.PI / 180));
+                    oc._theta +=
+                        (dt / 1000) * (this.data.speed * (Math.PI / 180));
                 } else {
                     // Fallback for simple rotation (e.g. rotating the model directly)
                     // Use Object3D rotation directly for performance and to avoid sync issues
@@ -755,7 +823,8 @@ const VRViewer: React.FC<VRViewerProps> = ({
     });
     const [isLoadingModel, setIsLoadingModel] = useState(true);
 
-    const getAssemblySystem = () => (bgSceneRef.current as any)?.systems['assembly-mode-system'];
+    const getAssemblySystem = () =>
+        (bgSceneRef.current as any)?.systems['assembly-mode-system'];
 
     // Load leaderboard
     const fetchLeaderboard = useCallback(async () => {
@@ -942,11 +1011,14 @@ const VRViewer: React.FC<VRViewerProps> = ({
 
         // Assembly Mode: Register parts on load
         const loadHandler = (evt: any) => {
-            if (evt.type === 'object3dset' && evt.detail.type !== 'mesh') return;
-            
+            if (evt.type === 'object3dset' && evt.detail.type !== 'mesh')
+                return;
+
             const model = evt.detail.model || evt.detail.object;
-            console.log(`[loadHandler] Model event: ${evt.type}`, { url: activeModelUrl });
-            
+            console.log(`[loadHandler] Model event: ${evt.type}`, {
+                url: activeModelUrl,
+            });
+
             setIsLoadingModel(false);
 
             const system = bgSceneRef.current?.systems['assembly-mode-system'];
@@ -958,7 +1030,10 @@ const VRViewer: React.FC<VRViewerProps> = ({
 
                 model.traverse((node: any) => {
                     if (node.isMesh) {
-                        if (system && typeof system.registerPart === 'function') {
+                        if (
+                            system &&
+                            typeof system.registerPart === 'function'
+                        ) {
                             system.registerPart(node, model);
                         }
                         meshes++;
@@ -967,12 +1042,15 @@ const VRViewer: React.FC<VRViewerProps> = ({
                             if (node.geometry.index) {
                                 triangles += node.geometry.index.count / 3;
                             } else {
-                                triangles += node.geometry.attributes.position.count / 3;
+                                triangles +=
+                                    node.geometry.attributes.position.count / 3;
                             }
                         }
                         if (node.material) {
                             if (Array.isArray(node.material)) {
-                                node.material.forEach((m: any) => materials.add(m.uuid));
+                                node.material.forEach((m: any) =>
+                                    materials.add(m.uuid)
+                                );
                             } else {
                                 materials.add(node.material.uuid);
                             }
@@ -990,7 +1068,7 @@ const VRViewer: React.FC<VRViewerProps> = ({
         };
 
         el.addEventListener('model-loaded', loadHandler);
-        el.addEventListener('object3dset',  loadHandler);
+        el.addEventListener('object3dset', loadHandler);
 
         // Fallback: hide spinner after 10s no matter what to prevent locking
         const timer = setTimeout(() => setIsLoadingModel(false), 10000);
@@ -998,7 +1076,7 @@ const VRViewer: React.FC<VRViewerProps> = ({
         return () => {
             el.removeEventListener('click', clickHandler);
             el.removeEventListener('model-loaded', loadHandler);
-            el.removeEventListener('object3dset',  loadHandler);
+            el.removeEventListener('object3dset', loadHandler);
             clearTimeout(timer);
         };
     }, [
@@ -1010,8 +1088,6 @@ const VRViewer: React.FC<VRViewerProps> = ({
         isAssemblyMode,
         trainingTasks,
     ]);
-
-
 
     const updateAudioListener = useCallback(() => {
         if (!outputAudioContextRef.current || !sceneRef.current) return;
@@ -1031,9 +1107,11 @@ const VRViewer: React.FC<VRViewerProps> = ({
             0,
             -1
         ).applyQuaternion(quaternion);
-        const up = new (window as any).AFRAME.THREE.Vector3(0, 1, 0).applyQuaternion(
-            quaternion
-        );
+        const up = new (window as any).AFRAME.THREE.Vector3(
+            0,
+            1,
+            0
+        ).applyQuaternion(quaternion);
 
         if (listener.positionX) {
             listener.positionX.setTargetAtTime(position.x, 0, 0.1);
@@ -1422,7 +1500,9 @@ const VRViewer: React.FC<VRViewerProps> = ({
                 if (isTeacherPointerActive) {
                     // Raycast from camera center
                     // We can reuse the cursor raycaster or create a math one
-                    const raycaster = new (window as any).AFRAME.THREE.Raycaster();
+                    const raycaster = new (
+                        window as any
+                    ).AFRAME.THREE.Raycaster();
                     raycaster.setFromCamera({ x: 0, y: 0 }, camera); // Center of screen
 
                     // Ray length 10m
@@ -1666,7 +1746,9 @@ const VRViewer: React.FC<VRViewerProps> = ({
             if (bgSceneRef.current) {
                 const renderer = (bgSceneRef.current as any).renderer;
                 if (renderer) {
-                    const extension = renderer.getContext().getExtension('WEBGL_lose_context');
+                    const extension = renderer
+                        .getContext()
+                        .getExtension('WEBGL_lose_context');
                     if (extension) extension.loseContext();
                     renderer.dispose();
                 }
@@ -1937,7 +2019,8 @@ const VRViewer: React.FC<VRViewerProps> = ({
                                     onClick={handleSaveDefaultView}
                                     className="w-full py-2 mb-4 bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-400 rounded-lg text-xs font-bold text-white transition-all backdrop-blur-md flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20"
                                 >
-                                    <span>📍</span> {t('viewer.set_initial_view')}
+                                    <span>📍</span>{' '}
+                                    {t('viewer.set_initial_view')}
                                 </button>
                             )}
 
@@ -2480,8 +2563,14 @@ const VRViewer: React.FC<VRViewerProps> = ({
                     ></a-grid-helper>
 
                     <a-entity light="type: ambient; intensity: 1.5; color: #ffffff"></a-entity>
-                    <a-entity light="type: directional; intensity: 1.5; castShadow: true" position="1 4 3"></a-entity>
-                    <a-entity light="type: directional; intensity: 1.0" position="-1 -2 -3"></a-entity>
+                    <a-entity
+                        light="type: directional; intensity: 1.5; castShadow: true"
+                        position="1 4 3"
+                    ></a-entity>
+                    <a-entity
+                        light="type: directional; intensity: 1.0"
+                        position="-1 -2 -3"
+                    ></a-entity>
 
                     {/* Model Group (The Target) */}
                     <a-entity
@@ -2540,17 +2629,15 @@ const VRViewer: React.FC<VRViewerProps> = ({
                 <a-entity
                     id="rig"
                     position="0 1 -4"
-                    orbit-controls={
-                        (() => {
-                            if (!model.initialCamera) return '';
-                            try {
-                                const s = JSON.parse(model.initialCamera);
-                                return `initialTheta: ${s.theta}; initialPhi: ${s.phi}; initialRadius: ${s.radius}; initialPanX: ${s.panX}; initialPanY: ${s.panY}`;
-                            } catch (e) {
-                                return '';
-                            }
-                        })()
-                    }
+                    orbit-controls={(() => {
+                        if (!model.initialCamera) return '';
+                        try {
+                            const s = JSON.parse(model.initialCamera);
+                            return `initialTheta: ${s.theta}; initialPhi: ${s.phi}; initialRadius: ${s.radius}; initialPanX: ${s.panX}; initialPanY: ${s.panY}`;
+                        } catch (e) {
+                            return '';
+                        }
+                    })()}
                     auto-rotate={
                         studioConfig.autoRotate
                             ? 'enabled: true; speed: 20'
@@ -2569,8 +2656,6 @@ const VRViewer: React.FC<VRViewerProps> = ({
                         ></a-cursor>
                     </a-camera>
                 </a-entity>
-
-
 
                 {/* Teacher Visual Pointer */}
                 {teacherPointer && (
@@ -2692,7 +2777,10 @@ const VRViewer: React.FC<VRViewerProps> = ({
                     </div>
                     <div className="flex flex-col items-center gap-2">
                         <h3 className="text-xl font-bold text-white tracking-widest uppercase italic">
-                            GEAR <span className="text-indigo-400 not-italic">VET</span>
+                            GEAR{' '}
+                            <span className="text-indigo-400 not-italic">
+                                VET
+                            </span>
                         </h3>
                         <div className="flex items-center gap-2">
                             <span className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce [animation-delay:-0.3s]"></span>

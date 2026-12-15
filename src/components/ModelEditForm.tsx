@@ -568,10 +568,10 @@ const ModelEditForm: React.FC<ModelEditFormProps> = ({
                         {/* Hotspots Section */}
                         <div className="space-y-6">
                             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                                Interactive Hotspots
-                            </h3>
+                                <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                                    Interactive Hotspots
+                                </h3>
                                 <button
                                     type="button"
                                     onClick={handleAddHotspot}

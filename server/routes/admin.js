@@ -24,6 +24,4 @@ router.post('/languages', adminController.createLanguage);
 router.get('/translations/:lang', adminController.getTranslations);
 router.put('/translations/:lang', adminController.updateTranslations);
 
-
-
 export default router;

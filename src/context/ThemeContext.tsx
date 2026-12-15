@@ -16,7 +16,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         // Check localStorage or system preference
         const savedTheme = localStorage.getItem('gear-theme') as Theme;
         if (savedTheme) return savedTheme;
-        
+
         return 'dark';
     });
 

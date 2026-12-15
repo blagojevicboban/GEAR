@@ -193,14 +193,18 @@ export const runMigrations = async () => {
         await pool
             .query('SELECT initialCamera FROM models LIMIT 1')
             .catch(async () => {
-                console.log('Migrating DB: Adding initialCamera and isFeatured to models...');
+                console.log(
+                    'Migrating DB: Adding initialCamera and isFeatured to models...'
+                );
                 await pool.query(
                     'ALTER TABLE models ADD COLUMN initialCamera TEXT'
                 );
                 // Also ensures isFeatured exists if not yet added by other means
-                await pool.query(
-                    'ALTER TABLE models ADD COLUMN isFeatured BOOLEAN DEFAULT 0'
-                ).catch(() => {}); // Ignore if already exists
+                await pool
+                    .query(
+                        'ALTER TABLE models ADD COLUMN isFeatured BOOLEAN DEFAULT 0'
+                    )
+                    .catch(() => {}); // Ignore if already exists
             });
     } catch (e) {
         console.error('Migration check failed:', e);

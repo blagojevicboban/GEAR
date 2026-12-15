@@ -306,9 +306,12 @@ const CADViewer: React.FC<CADViewerProps> = ({ fileUrl, onExit, fileName }) => {
         return () => {
             if (frameId) cancelAnimationFrame(frameId);
             window.removeEventListener('resize', handleResize);
-            
+
             if (renderer) {
-                if (containerRef.current && containerRef.current.contains(renderer.domElement)) {
+                if (
+                    containerRef.current &&
+                    containerRef.current.contains(renderer.domElement)
+                ) {
                     containerRef.current.removeChild(renderer.domElement);
                 }
 
@@ -318,7 +321,9 @@ const CADViewer: React.FC<CADViewerProps> = ({ fileUrl, onExit, fileName }) => {
                         if (object.geometry) object.geometry.dispose();
                         if (object.material) {
                             if (Array.isArray(object.material)) {
-                                object.material.forEach((mat: any) => mat.dispose());
+                                object.material.forEach((mat: any) =>
+                                    mat.dispose()
+                                );
                             } else {
                                 object.material.dispose();
                             }

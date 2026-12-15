@@ -65,8 +65,9 @@ if (AFRAME && THREE) {
                     (event: any) => {
                         // Disable orbit controls while dragging
                         const orbitControls =
-                            this.el.sceneEl.querySelector('#rig')
-                                ?.components['orbit-controls'];
+                            this.el.sceneEl.querySelector('#rig')?.components[
+                                'orbit-controls'
+                            ];
                         if (orbitControls) orbitControls.enabled = !event.value;
 
                         if (!event.value) {
@@ -320,11 +321,13 @@ if (AFRAME && THREE) {
                     );
                     // If direction is near zero, push it out randomly
                     if (direction.lengthSq() < 0.0001) {
-                        direction.set(
-                            Math.random() - 0.5,
-                            Math.random() - 0.5,
-                            Math.random() - 0.5
-                        ).normalize();
+                        direction
+                            .set(
+                                Math.random() - 0.5,
+                                Math.random() - 0.5,
+                                Math.random() - 0.5
+                            )
+                            .normalize();
                     }
 
                     // Displacement is in model root space
@@ -349,8 +352,7 @@ if (AFRAME && THREE) {
                     const now = Date.now();
                     const progress = Math.min((now - startTime) / duration, 1);
                     // Ease out cubic
-                    const ease =
-                        1 - Math.pow(1 - progress, 3);
+                    const ease = 1 - Math.pow(1 - progress, 3);
 
                     modelRoot.traverse((node: any) => {
                         if (

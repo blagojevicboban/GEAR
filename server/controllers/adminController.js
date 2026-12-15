@@ -426,9 +426,15 @@ export const getTranslations = async (req, res) => {
 
     try {
         const role = await getUserRole(requestor);
-        if (role !== 'admin') return res.status(403).json({ error: 'Forbidden' });
+        if (role !== 'admin')
+            return res.status(403).json({ error: 'Forbidden' });
 
-        const translationPath = path.join(process.cwd(), 'src/locales', lang, 'translation.json');
+        const translationPath = path.join(
+            process.cwd(),
+            'src/locales',
+            lang,
+            'translation.json'
+        );
         if (!fs.existsSync(translationPath)) {
             return res.status(404).json({ error: 'Language not found' });
         }
@@ -448,14 +454,20 @@ export const updateTranslations = async (req, res) => {
 
     try {
         const role = await getUserRole(requestor);
-        if (role !== 'admin') return res.status(403).json({ error: 'Forbidden' });
+        if (role !== 'admin')
+            return res.status(403).json({ error: 'Forbidden' });
 
-        const translationPath = path.join(process.cwd(), 'src/locales', lang, 'translation.json');
-        
+        const translationPath = path.join(
+            process.cwd(),
+            'src/locales',
+            lang,
+            'translation.json'
+        );
+
         // Ensure indentation and structure
         const content = JSON.stringify(translations, null, 4);
         fs.writeFileSync(translationPath, content, 'utf8');
-        
+
         res.json({ success: true });
     } catch (err) {
         console.error(err);
@@ -467,10 +479,15 @@ export const getLanguages = async (req, res) => {
     const requestor = req.headers['x-user-name'];
     try {
         const role = await getUserRole(requestor);
-        if (role !== 'admin') return res.status(403).json({ error: 'Forbidden' });
+        if (role !== 'admin')
+            return res.status(403).json({ error: 'Forbidden' });
 
         const localesPath = path.join(process.cwd(), 'src/locales');
-        const langs = fs.readdirSync(localesPath).filter(f => fs.statSync(path.join(localesPath, f)).isDirectory());
+        const langs = fs
+            .readdirSync(localesPath)
+            .filter((f) =>
+                fs.statSync(path.join(localesPath, f)).isDirectory()
+            );
         res.json(langs);
     } catch (err) {
         console.error(err);
@@ -483,12 +500,15 @@ export const createLanguage = async (req, res) => {
     const { lang } = req.body; // e.g. 'fr'
 
     if (!lang || lang.length !== 2) {
-        return res.status(400).json({ error: 'Invalid language code (must be 2 characters, e.g. "fr")' });
+        return res.status(400).json({
+            error: 'Invalid language code (must be 2 characters, e.g. "fr")',
+        });
     }
 
     try {
         const role = await getUserRole(requestor);
-        if (role !== 'admin') return res.status(403).json({ error: 'Forbidden' });
+        if (role !== 'admin')
+            return res.status(403).json({ error: 'Forbidden' });
 
         const localesPath = path.join(process.cwd(), 'src/locales');
         const newLangPath = path.join(localesPath, lang.toLowerCase());
@@ -508,5 +528,3 @@ export const createLanguage = async (req, res) => {
         res.status(500).json({ error: 'Failed to create language' });
     }
 };
-
-

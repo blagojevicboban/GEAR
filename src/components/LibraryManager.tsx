@@ -220,7 +220,9 @@ const LibraryManager: React.FC<LibraryManagerProps> = ({
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
                         {t('admin.library.title')}
                     </h2>
-                    <p className="text-slate-600 dark:text-slate-400">{t('admin.library.desc')}</p>
+                    <p className="text-slate-600 dark:text-slate-400">
+                        {t('admin.library.desc')}
+                    </p>
                 </div>
 
                 <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto">

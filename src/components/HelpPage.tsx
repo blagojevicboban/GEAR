@@ -207,8 +207,13 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                             t('help.sections.tts.list.hotspots'),
                             t('help.sections.tts.list.languages'),
                         ].map((item, i) => (
-                            <li key={i} className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300 text-sm font-medium flex items-center gap-3">
-                                <span className="text-indigo-500 font-bold">•</span>
+                            <li
+                                key={i}
+                                className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300 text-sm font-medium flex items-center gap-3"
+                            >
+                                <span className="text-indigo-500 font-bold">
+                                    •
+                                </span>
                                 {item}
                             </li>
                         ))}
@@ -226,39 +231,61 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                     <div className="grid md:grid-cols-2 gap-10">
                         <div>
                             <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-4 flex items-center gap-2">
-                                <span className="text-indigo-500">💻</span> {t('help.sections.controls.desktop_title')}
+                                <span className="text-indigo-500">💻</span>{' '}
+                                {t('help.sections.controls.desktop_title')}
                             </h3>
                             <ul className="space-y-4 text-slate-600 dark:text-slate-400">
                                 <li className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/30 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                                    <span className="font-bold text-indigo-500">🖱️</span>
-                                    {t('help.sections.controls.desktop_list.rotate')}
+                                    <span className="font-bold text-indigo-500">
+                                        🖱️
+                                    </span>
+                                    {t(
+                                        'help.sections.controls.desktop_list.rotate'
+                                    )}
                                 </li>
                                 <li className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/30 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                                    <span className="font-bold text-indigo-500">✋</span>
-                                    {t('help.sections.controls.desktop_list.pan')}
+                                    <span className="font-bold text-indigo-500">
+                                        ✋
+                                    </span>
+                                    {t(
+                                        'help.sections.controls.desktop_list.pan'
+                                    )}
                                 </li>
                                 <li className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/30 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                                    <span className="font-bold text-indigo-500">🔍</span>
-                                    {t('help.sections.controls.desktop_list.zoom')}
+                                    <span className="font-bold text-indigo-500">
+                                        🔍
+                                    </span>
+                                    {t(
+                                        'help.sections.controls.desktop_list.zoom'
+                                    )}
                                 </li>
                             </ul>
                         </div>
                         <div>
                             <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-4 flex items-center gap-2">
-                                <span className="text-indigo-500">🥽</span> {t('help.sections.controls.vr_title')}
+                                <span className="text-indigo-500">🥽</span>{' '}
+                                {t('help.sections.controls.vr_title')}
                             </h3>
                             <ul className="space-y-4 text-slate-600 dark:text-slate-400">
                                 <li className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/30 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                                    <span className="font-bold text-indigo-500">🚶</span>
+                                    <span className="font-bold text-indigo-500">
+                                        🚶
+                                    </span>
                                     {t('help.sections.controls.vr_list.move')}
                                 </li>
                                 <li className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/30 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                                    <span className="font-bold text-indigo-500">✊</span>
+                                    <span className="font-bold text-indigo-500">
+                                        ✊
+                                    </span>
                                     {t('help.sections.controls.vr_list.grab')}
                                 </li>
                                 <li className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/30 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                                    <span className="font-bold text-indigo-500">✨</span>
-                                    {t('help.sections.controls.vr_list.interact')}
+                                    <span className="font-bold text-indigo-500">
+                                        ✨
+                                    </span>
+                                    {t(
+                                        'help.sections.controls.vr_list.interact'
+                                    )}
                                 </li>
                             </ul>
                         </div>
@@ -275,12 +302,40 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                     </h2>
                     <div className="grid md:grid-cols-2 gap-x-10 gap-y-8">
                         {[
-                            { title: t('help.sections.features.students_title'), desc: t('help.sections.features.students_desc') },
-                            { title: t('help.sections.features.teachers_title'), desc: t('help.sections.features.teachers_desc') },
-                            { title: t('help.sections.features.workshops_title'), desc: t('help.sections.features.workshops_desc') },
-                            { title: t('help.sections.features.sync_title'), desc: t('help.sections.features.sync_desc') },
-                            { title: t('help.sections.features.exploded_title'), desc: t('help.sections.features.exploded_desc') },
-                            { title: t('help.sections.features.gaze_title'), desc: t('help.sections.features.gaze_desc') },
+                            {
+                                title: t(
+                                    'help.sections.features.students_title'
+                                ),
+                                desc: t('help.sections.features.students_desc'),
+                            },
+                            {
+                                title: t(
+                                    'help.sections.features.teachers_title'
+                                ),
+                                desc: t('help.sections.features.teachers_desc'),
+                            },
+                            {
+                                title: t(
+                                    'help.sections.features.workshops_title'
+                                ),
+                                desc: t(
+                                    'help.sections.features.workshops_desc'
+                                ),
+                            },
+                            {
+                                title: t('help.sections.features.sync_title'),
+                                desc: t('help.sections.features.sync_desc'),
+                            },
+                            {
+                                title: t(
+                                    'help.sections.features.exploded_title'
+                                ),
+                                desc: t('help.sections.features.exploded_desc'),
+                            },
+                            {
+                                title: t('help.sections.features.gaze_title'),
+                                desc: t('help.sections.features.gaze_desc'),
+                            },
                         ].map((feature, i) => (
                             <div key={i} className="group">
                                 <strong className="text-slate-900 dark:text-white block mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
@@ -304,12 +359,37 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                     </h2>
                     <div className="grid md:grid-cols-3 gap-6">
                         {[
-                            { title: t('help.sections.learning.academy_title'), desc: t('help.sections.learning.academy_desc'), icon: '📚' },
-                            { title: t('help.sections.learning.lessons_title'), desc: t('help.sections.learning.lessons_desc'), icon: '📝' },
-                            { title: t('help.sections.learning.challenges_title'), desc: t('help.sections.learning.challenges_desc'), icon: '🏆' },
+                            {
+                                title: t(
+                                    'help.sections.learning.academy_title'
+                                ),
+                                desc: t('help.sections.learning.academy_desc'),
+                                icon: '📚',
+                            },
+                            {
+                                title: t(
+                                    'help.sections.learning.lessons_title'
+                                ),
+                                desc: t('help.sections.learning.lessons_desc'),
+                                icon: '📝',
+                            },
+                            {
+                                title: t(
+                                    'help.sections.learning.challenges_title'
+                                ),
+                                desc: t(
+                                    'help.sections.learning.challenges_desc'
+                                ),
+                                icon: '🏆',
+                            },
                         ].map((item, i) => (
-                            <div key={i} className="p-6 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-700/50 hover:border-emerald-500/50 transition-all group">
-                                <div className="text-2xl mb-4 group-hover:scale-110 transition-transform inline-block">{item.icon}</div>
+                            <div
+                                key={i}
+                                className="p-6 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-700/50 hover:border-emerald-500/50 transition-all group"
+                            >
+                                <div className="text-2xl mb-4 group-hover:scale-110 transition-transform inline-block">
+                                    {item.icon}
+                                </div>
                                 <strong className="text-slate-900 dark:text-white block mb-2 group-hover:text-emerald-500 transition-colors">
                                     {item.title}
                                 </strong>
@@ -340,7 +420,9 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                                 </p>
                             </div>
                             <div className="bg-indigo-50 dark:bg-indigo-900/20 border-l-4 border-indigo-500 p-4 rounded-r-2xl italic text-sm text-indigo-700 dark:text-indigo-300 shadow-sm transition-colors">
-                                <span className="font-bold flex items-center gap-2 mb-1 not-italic opacity-70">💡 Tip</span>
+                                <span className="font-bold flex items-center gap-2 mb-1 not-italic opacity-70">
+                                    💡 Tip
+                                </span>
                                 {t('help.sections.builder.image_tip')}
                             </div>
                         </div>
@@ -350,12 +432,32 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                             </strong>
                             <ul className="space-y-4">
                                 {[
-                                    { emoji: '📖', text: t('help.sections.builder.read_desc') },
-                                    { emoji: '🧩', text: t('help.sections.builder.find_part_desc') },
-                                    { emoji: '❓', text: t('help.sections.builder.quiz_desc') },
+                                    {
+                                        emoji: '📖',
+                                        text: t(
+                                            'help.sections.builder.read_desc'
+                                        ),
+                                    },
+                                    {
+                                        emoji: '🧩',
+                                        text: t(
+                                            'help.sections.builder.find_part_desc'
+                                        ),
+                                    },
+                                    {
+                                        emoji: '❓',
+                                        text: t(
+                                            'help.sections.builder.quiz_desc'
+                                        ),
+                                    },
                                 ].map((item, i) => (
-                                    <li key={i} className="flex items-center gap-4 text-slate-600 dark:text-slate-400 text-sm font-medium">
-                                        <span className="w-8 h-8 bg-white dark:bg-slate-900 rounded-lg flex items-center justify-center shadow-sm text-base">{item.emoji}</span>
+                                    <li
+                                        key={i}
+                                        className="flex items-center gap-4 text-slate-600 dark:text-slate-400 text-sm font-medium"
+                                    >
+                                        <span className="w-8 h-8 bg-white dark:bg-slate-900 rounded-lg flex items-center justify-center shadow-sm text-base">
+                                            {item.emoji}
+                                        </span>
                                         {item.text}
                                     </li>
                                 ))}
@@ -403,12 +505,29 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                     <div className="space-y-8">
                         <div className="grid md:grid-cols-3 gap-6">
                             {[
-                                { title: t('materials.desc_title'), desc: t('materials.desc'), accent: 'bg-orange-600', text: 'text-orange-600' },
-                                { title: t('materials.calculator_title'), desc: t('materials.calculator_desc'), accent: 'bg-teal-600', text: 'text-teal-600' },
-                                { title: t('materials.ar_vr'), desc: t('materials.ar_desc'), accent: 'bg-purple-600', text: 'text-purple-600' },
+                                {
+                                    title: t('materials.desc_title'),
+                                    desc: t('materials.desc'),
+                                    accent: 'bg-orange-600',
+                                    text: 'text-orange-600',
+                                },
+                                {
+                                    title: t('materials.calculator_title'),
+                                    desc: t('materials.calculator_desc'),
+                                    accent: 'bg-teal-600',
+                                    text: 'text-teal-600',
+                                },
+                                {
+                                    title: t('materials.ar_vr'),
+                                    desc: t('materials.ar_desc'),
+                                    accent: 'bg-purple-600',
+                                    text: 'text-purple-600',
+                                },
                             ].map((item, i) => (
                                 <div key={i} className="space-y-2">
-                                    <strong className={`${item.text} block mb-1 uppercase text-xs tracking-wider transition-colors`}>
+                                    <strong
+                                        className={`${item.text} block mb-1 uppercase text-xs tracking-wider transition-colors`}
+                                    >
                                         {item.title}
                                     </strong>
                                     <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
@@ -419,7 +538,8 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                         </div>
                         <p className="text-sm bg-slate-50 dark:bg-slate-950/50 p-4 rounded-2xl border-l-4 border-orange-500 shadow-sm transition-colors">
                             <strong className="text-slate-900 dark:text-white font-bold inline-flex items-center gap-2 mb-1">
-                                <span className="text-lg">💡</span> {t('materials.usage')}
+                                <span className="text-lg">💡</span>{' '}
+                                {t('materials.usage')}
                             </strong>
                         </p>
                     </div>
@@ -443,10 +563,14 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                         <div className="grid md:grid-cols-2 gap-10">
                             <div className="group">
                                 <strong className="text-slate-900 dark:text-white block mb-3 text-lg group-hover:text-rose-500 transition-colors">
-                                    {t('help.sections.analytics.how_works_title')}
+                                    {t(
+                                        'help.sections.analytics.how_works_title'
+                                    )}
                                 </strong>
                                 <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                                    {t('help.sections.analytics.how_works_desc')}
+                                    {t(
+                                        'help.sections.analytics.how_works_desc'
+                                    )}
                                 </p>
                             </div>
                             <div className="group">
@@ -483,7 +607,10 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                                     t('help.sections.lti.role_mapping'),
                                     t('help.sections.lti.secure_access'),
                                 ].map((item, i) => (
-                                    <li key={i} className="flex items-center gap-3 text-slate-600 dark:text-slate-400 text-sm font-medium">
+                                    <li
+                                        key={i}
+                                        className="flex items-center gap-3 text-slate-600 dark:text-slate-400 text-sm font-medium"
+                                    >
                                         <div className="w-1.5 h-1.5 rounded-full bg-orange-500"></div>
                                         {item}
                                     </li>
@@ -492,20 +619,39 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                         </div>
                         <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-inner">
                             <h3 className="font-bold text-orange-400 mb-4 text-xs uppercase tracking-widest flex items-center gap-2">
-                                <Settings className="w-4 h-4" /> {t('help.sections.lti.admin_title')}
+                                <Settings className="w-4 h-4" />{' '}
+                                {t('help.sections.lti.admin_title')}
                             </h3>
                             <p className="text-xs text-slate-500 mb-5 leading-relaxed">
                                 {t('help.sections.lti.admin_desc')}
                             </p>
                             <div className="space-y-3 font-mono text-[10px]">
                                 {[
-                                    { label: t('help.sections.lti.login_url'), value: '/lti/login' },
-                                    { label: t('help.sections.lti.launch_url'), value: '/lti/launch' },
-                                    { label: t('help.sections.lti.keys_url'), value: '/lti/keys' },
+                                    {
+                                        label: t('help.sections.lti.login_url'),
+                                        value: '/lti/login',
+                                    },
+                                    {
+                                        label: t(
+                                            'help.sections.lti.launch_url'
+                                        ),
+                                        value: '/lti/launch',
+                                    },
+                                    {
+                                        label: t('help.sections.lti.keys_url'),
+                                        value: '/lti/keys',
+                                    },
                                 ].map((url, i) => (
-                                    <div key={i} className="flex justify-between items-center bg-black/40 p-3 rounded-xl border border-white/5 hover:border-orange-500/30 transition-colors group">
-                                        <span className="text-slate-400 group-hover:text-orange-400/70 transition-colors">{url.label}:</span>
-                                        <span className="text-orange-400 select-all font-bold">{url.value}</span>
+                                    <div
+                                        key={i}
+                                        className="flex justify-between items-center bg-black/40 p-3 rounded-xl border border-white/5 hover:border-orange-500/30 transition-colors group"
+                                    >
+                                        <span className="text-slate-400 group-hover:text-orange-400/70 transition-colors">
+                                            {url.label}:
+                                        </span>
+                                        <span className="text-orange-400 select-all font-bold">
+                                            {url.value}
+                                        </span>
                                     </div>
                                 ))}
                             </div>
@@ -607,8 +753,8 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                             <ul className="grid gap-4">
                                 {(
                                     t('help.sections.admin.features', {
-                                         returnObjects: true,
-                                     }) as string[]
+                                        returnObjects: true,
+                                    }) as string[]
                                 ).map((feature, i) => (
                                     <li
                                         key={i}
@@ -644,8 +790,8 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                             <ul className="grid gap-4">
                                 {(
                                     t('help.sections.translations.features', {
-                                         returnObjects: true,
-                                     }) as string[]
+                                        returnObjects: true,
+                                    }) as string[]
                                 ).map((feature, i) => (
                                     <li
                                         key={i}
@@ -659,7 +805,6 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                         </div>
                     </div>
                 </div>
-
 
                 <div className="text-center pt-8">
                     <p className="text-slate-500 mb-4">
@@ -676,7 +821,10 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                 {/* Changelog Section */}
                 <div className="mt-16 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-xl overflow-hidden relative group transition-colors">
                     <div className="absolute top-0 right-0 p-8 opacity-5 dark:opacity-5 group-hover:opacity-10 transition-opacity">
-                        <Settings size={120} className="animate-spin-slow text-slate-900 dark:text-white" />
+                        <Settings
+                            size={120}
+                            className="animate-spin-slow text-slate-900 dark:text-white"
+                        />
                     </div>
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
                         <span className="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-xl shadow-sm dark:shadow-lg">
@@ -684,36 +832,69 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                         </span>
                         {t('help.changelog')}
                     </h2>
-                    
+
                     <div className="space-y-8 relative z-10">
                         {/* v2.5.0 */}
                         <div className="border-l-2 border-indigo-500 pl-6 pb-2">
                             <div className="flex items-center gap-3 mb-2">
-                                <span className="px-2 py-0.5 bg-indigo-500 text-white text-[10px] font-bold rounded uppercase">Latest</span>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">v2.5.0 <span className="text-slate-500 dark:text-slate-500 text-sm font-normal ml-2">2026-03-07</span></h3>
+                                <span className="px-2 py-0.5 bg-indigo-500 text-white text-[10px] font-bold rounded uppercase">
+                                    Latest
+                                </span>
+                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                                    v2.5.0{' '}
+                                    <span className="text-slate-500 dark:text-slate-500 text-sm font-normal ml-2">
+                                        2026-03-07
+                                    </span>
+                                </h3>
                             </div>
                             <ul className="text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc list-inside">
-                                <li>Global Localization Engine (Dynamic i18n)</li>
-                                <li>Admin Translation Manager with Live Search</li>
-                                <li>Support for 100+ languages with automated installation</li>
+                                <li>
+                                    Global Localization Engine (Dynamic i18n)
+                                </li>
+                                <li>
+                                    Admin Translation Manager with Live Search
+                                </li>
+                                <li>
+                                    Support for 100+ languages with automated
+                                    installation
+                                </li>
                             </ul>
                         </div>
 
                         {/* v2.4.0 */}
                         <div className="border-l-2 border-slate-300 dark:border-slate-700 pl-6 pb-2">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">v2.4.0 <span className="text-slate-500 dark:text-slate-500 text-sm font-normal ml-2">2026-03-01</span></h3>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                                v2.4.0{' '}
+                                <span className="text-slate-500 dark:text-slate-500 text-sm font-normal ml-2">
+                                    2026-03-01
+                                </span>
+                            </h3>
                             <ul className="text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc list-inside">
-                                <li>Materials Engine & PBR Library integration</li>
-                                <li>System-wide Dark/Light Mode with persistent storage</li>
-                                <li>Crystal Structure visualization enhancements</li>
+                                <li>
+                                    Materials Engine & PBR Library integration
+                                </li>
+                                <li>
+                                    System-wide Dark/Light Mode with persistent
+                                    storage
+                                </li>
+                                <li>
+                                    Crystal Structure visualization enhancements
+                                </li>
                             </ul>
                         </div>
 
                         {/* v2.3.0 */}
                         <div className="border-l-2 border-slate-300 dark:border-slate-700 pl-6 pb-2">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">v2.3.0 <span className="text-slate-500 dark:text-slate-500 text-sm font-normal ml-2">2026-02-25</span></h3>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                                v2.3.0{' '}
+                                <span className="text-slate-500 dark:text-slate-500 text-sm font-normal ml-2">
+                                    2026-02-25
+                                </span>
+                            </h3>
                             <ul className="text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc list-inside">
-                                <li>AI Lesson Generator powered by Google Gemini</li>
+                                <li>
+                                    AI Lesson Generator powered by Google Gemini
+                                </li>
                                 <li>3D Analytics & Engagement Heatmaps</li>
                                 <li>GEAR Academy for educator training</li>
                             </ul>
@@ -721,9 +902,9 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                     </div>
 
                     <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-                        <a 
-                            href="https://github.com/blagojevicboban/GEAR/blob/main/CHANGELOG.md" 
-                            target="_blank" 
+                        <a
+                            href="https://github.com/blagojevicboban/GEAR/blob/main/CHANGELOG.md"
+                            target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium flex items-center gap-2 transition-colors"
                         >

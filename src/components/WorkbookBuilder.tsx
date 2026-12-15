@@ -1079,7 +1079,9 @@ const WorkbookBuilder: React.FC<WorkbookBuilderProps> = ({
                         <p className="font-bold text-slate-400 dark:text-slate-600">
                             {t('builder.no_model_selected')}
                         </p>
-                        <p className="text-sm text-slate-400 dark:text-slate-700">{t('builder.no_model_tip')}</p>
+                        <p className="text-sm text-slate-400 dark:text-slate-700">
+                            {t('builder.no_model_tip')}
+                        </p>
                     </div>
                 )}
             </div>

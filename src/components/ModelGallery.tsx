@@ -83,7 +83,9 @@ const ModelGallery: React.FC<ModelGalleryProps> = ({
                     <h1 className="text-4xl font-bold mb-2 text-slate-900 dark:text-white">
                         {t('gallery.title')}
                     </h1>
-                    <p className="text-slate-600 dark:text-slate-400">{t('gallery.subtitle')}</p>
+                    <p className="text-slate-600 dark:text-slate-400">
+                        {t('gallery.subtitle')}
+                    </p>
                 </div>
 
                 <div className="flex flex-wrap gap-3 items-center">
